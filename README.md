@@ -32,7 +32,7 @@ from .models import Student
 
 @receiver(post_save, sender=Student)
 def student_created(sender, instance, created, **kwargs):
-    if created:
+    if created and instance.name == "Afnan":
         print("Signal receiver started")
         time.sleep(3)
         print("Signal receiver finished")
@@ -92,7 +92,7 @@ import threading
 
 @receiver(post_save, sender=Student)
 def student_thread_check(sender, instance, created, **kwargs):
-    if created:
+    if created and instance.name == "Thread Test":
         print(
             "Receiver thread ID:",
             threading.get_ident()
@@ -176,7 +176,7 @@ class StudentLog(models.Model):
 ```python
 @receiver(post_save, sender=Student)
 def create_student_log(sender, instance, created, **kwargs):
-    if created:
+    if created and instance.name == "Transaction Test":
         StudentLog.objects.create(
             message=f"{instance.name} was created"
         )
@@ -235,8 +235,8 @@ def question_three(request):
 **Observed Output:**
 
 ```text
-Student created
 Student log created
+Student created
 Logs inside transaction: 1
 Transaction rolled back
 Students after rollback: 0
@@ -419,4 +419,86 @@ def create_student_log(sender, instance, created, **kwargs):
         )
 
         print("Student log created")
+```
+
+
+
+
+## How to Run the Project
+
+### Prerequisites
+- Python 3.x
+- pip
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/3fnan/accuknox-django-assignment.git
+cd accuknox-django-assignment
+```
+
+2. Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Apply database migrations:
+
+```bash
+python manage.py migrate
+```
+
+5. Start the development server:
+
+```bash
+python manage.py runserver
+```
+
+### Testing the Questions
+
+Once the server is running, visit:
+
+- Q1: `http://127.0.0.1:8000/question-1/`
+- Q2: `http://127.0.0.1:8000/question-2/`
+- Q3: `http://127.0.0.1:8000/question-3/`
+
+Check the terminal for the execution order, thread identifiers and transaction results.
+
+### Rectangle Class
+
+Test the Rectangle class using Django shell:
+
+```bash
+python manage.py shell
+```
+
+```python
+from core.rectangle import Rectangle
+
+rectangle = Rectangle(10, 5)
+
+for item in rectangle:
+    print(item)
+```
+
+Expected output:
+
+```text
+{'length': 10}
+{'width': 5}
 ```
